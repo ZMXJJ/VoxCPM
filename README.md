@@ -11,7 +11,13 @@
   <a href="https://huggingface.co/openbmb/VoxCPM2"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-VoxCPM2-yellow" alt="Hugging Face"></a>
   <a href="https://modelscope.cn/models/OpenBMB/VoxCPM2"><img src="https://img.shields.io/badge/ModelScope-VoxCPM2-purple" alt="ModelScope"></a>
   <a href="https://openbmb.github.io/voxcpm2-demopage/"><img src="https://img.shields.io/badge/DemoPage-Audio Samples-red"></a>
-  
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/license/OpenBMB/VoxCPM" alt="License">
+  <img src="https://img.shields.io/github/stars/OpenBMB/VoxCPM?style=social" alt="GitHub Stars">
+  <img src="https://img.shields.io/github/issues/OpenBMB/VoxCPM" alt="Issues">
+  <img src="https://img.shields.io/github/forks/OpenBMB/VoxCPM?style=social" alt="Forks">
 </p>
 
 <div align="center">
@@ -49,25 +55,58 @@ VoxCPM is a **tokenizer-free** Text-to-Speech system that directly generates con
 - ⚡ **Real-Time Streaming** — RTF as low as ~0.3 on NVIDIA RTX 4090, and ~0.13  accelerated by [Nano-VLLM](https://github.com/a710128/nanovllm-voxcpm)
 - 📜 **Fully Open-Source & Commercial-Ready** — Weights and code released under the [Apache-2.0](LICENSE) license, free for commercial use
 
+### VoxCPM2 vs Other TTS Systems
 
+| Feature | **VoxCPM2** | CosyVoice2 | F5-TTS | Fish Audio S2 |
+|---|:---:|:---:|:---:|:---:|
+| Multilingual (30+) | ✅ | ❌ (2) | ❌ (1) | ✅ |
+| Voice Design (no reference audio) | ✅ | ❌ | ❌ | ❌ |
+| Controllable Cloning (style instructions) | ✅ | ❌ | ❌ | ❌ |
+| Ultimate Cloning (audio continuation) | ✅ | ✅ | ✅ | ✅ |
+| 48kHz Native Output | ✅ | ❌ | ❌ | ✅ |
+| Real-Time Streaming | ✅ | ✅ | ❌ | ✅ |
+| LoRA / SFT Fine-tuning | ✅ | ❌ | ❌ | ❌ |
+| Fully Open-Source | ✅ | ✅ | ✅ | ❌ |
+
+<details>
 <summary><b>🌍 Supported Languages (30)</b></summary>
 <br>
 Arabic, Burmese, Chinese, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese
 
 Chinese Dialect: 四川话, 粤语, 吴语, 东北话, 河南话, 陕西话, 山东话, 天津话, 闽南话
+</details>
 
 
 ### News
 
-* **[2026.04]** 🔥 We release **VoxCPM2** — 2B, 30 languages, Voice Design & Controllable Voice Cloning, 48kHz audio output! [Weights](https://huggingface.co/openbmb/VoxCPM2) | [Docs](https://voxcpm.readthedocs.io/en/latest/) | [Playground](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo)
+> 📌 **Pinned** — **[2026.04]** 🔥 We release **VoxCPM2** — 2B, 30 languages, Voice Design & Controllable Voice Cloning, 48kHz audio output! [Weights](https://huggingface.co/openbmb/VoxCPM2) | [Docs](https://voxcpm.readthedocs.io/en/latest/) | [Playground](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo)
 * **[2025.12]** 🎉 Open-source **VoxCPM1.5** [weights](https://huggingface.co/openbmb/VoxCPM1.5) with SFT & LoRA fine-tuning. (**🏆 #1 GitHub Trending**)
 * **[2025.09]** 🔥 Release VoxCPM [Technical Report](https://arxiv.org/abs/2509.24650).
 * **[2025.09]** 🎉 Open-source **VoxCPM-0.5B** [weights](https://huggingface.co/openbmb/VoxCPM-0.5B) (**🏆 #1 HuggingFace Trending**)
 
 ---
 
+## 🎬 Demo
+
+> **Try it now:** [**Live Playground**](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) — no setup required, runs in your browser.
+
+Listen to audio samples across different capabilities:
+
+| Capability | Description | Samples |
+|---|---|---|
+| 🌍 Multilingual TTS | 30 languages, natural prosody | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+| 🎨 Voice Design | Create voices from text descriptions | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+| 🎛️ Controllable Cloning | Clone + style control | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+| 🎙️ Ultimate Cloning | High-fidelity voice reproduction | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+
+<!-- TODO: Add a demo video or Web UI screenshot here -->
+<!-- <video src="assets/voxcpm2_demo.mp4" controls width="80%"></video> -->
+
+---
+
 ## Contents
 
+- [Demo](#-demo)
 - [Quick Start](#-quick-start)
   - [Installation](#installation)
   - [Python API](#python-api)
@@ -79,6 +118,7 @@ Chinese Dialect: 四川话, 粤语, 吴语, 东北话, 河南话, 陕西话, 山
 - [Fine-tuning](#%EF%B8%8F-fine-tuning)
 - [Documentation](#-documentation)
 - [Ecosystem & Community](#-ecosystem--community)
+- [Contributing](#-contributing)
 - [Risks and Limitations](#%EF%B8%8F-risks-and-limitations)
 - [Citation](#-citation)
 
@@ -94,6 +134,20 @@ pip install voxcpm
 
 > **Requirements:** Python ≥ 3.10, PyTorch ≥ 2.5.0, CUDA ≥ 12.0. See [Quick Start Docs](https://voxcpm.readthedocs.io/en/latest/quickstart.html) for details.
 
+**Hardware Requirements:**
+
+| Model | VRAM | Recommended GPU | Notes |
+|---|---|---|---|
+| **VoxCPM2** | ~8 GB | RTX 3090 / A100 | Recommended for production |
+| VoxCPM1.5 | ~6 GB | RTX 3060+ | Stable, Chinese & English |
+| VoxCPM-0.5B | ~5 GB | RTX 3060+ | Lightweight, good starting point |
+
+**Verify installation:**
+
+```sh
+python -c "from voxcpm import VoxCPM; print('VoxCPM installed successfully!')"
+```
+
 ### Python API
 
 #### 🗣️ Text-to-Speech
@@ -103,7 +157,7 @@ from voxcpm import VoxCPM
 import soundfile as sf
 
 model = VoxCPM.from_pretrained(
-  "openbmb/VoxCPM2"
+  "openbmb/VoxCPM2",
   load_denoiser=False,
 )
 
@@ -158,7 +212,7 @@ wav = model.generate(
     text="This is an ultimate cloning demonstration using VoxCPM2.",
     prompt_wav_path="path/to/voice.wav",
     prompt_text="The transcript of the reference audio.",
-    reference_wav_path="path/to/voice.wav", # optional, for better simliarity 
+    reference_wav_path="path/to/voice.wav", # optional, for better similarity 
 )
 sf.write("hifi_clone.wav", wav, model.tts_model.sample_rate)
 ```
@@ -204,7 +258,7 @@ voxcpm clone \
   --text "This is a voice cloning demo." \
   --prompt-audio path/to/voice.wav \
   --prompt-text "reference transcript" \
-  --reference-audio path/to/voice.wav \ # optional, for better simliarity
+  --reference-audio path/to/voice.wav \ # optional, for better similarity
   --output out.wav
 
 # Batch processing
@@ -217,8 +271,13 @@ voxcpm --help
 ### Web Demo
 
 ```bash
+git clone https://github.com/OpenBMB/VoxCPM.git
+cd VoxCPM
+pip install -r requirements.txt
 python app.py   # then open http://localhost:7860
 ```
+
+> The model weights will be downloaded automatically on first launch. Ensure you have a stable network connection.
 
 ### 🚢 Production Deployment (Nano-vLLM)
 
@@ -241,6 +300,26 @@ server.stop()
 > **RTF as low as ~0.13 on NVIDIA RTX 4090** (vs ~0.3 with the standard PyTorch implementation), with support for batched concurrent requests and a FastAPI HTTP server. See the [Nano-vLLM-VoxCPM repo](https://github.com/a710128/nanovllm-voxcpm) for deployment details.
 
 > **Full parameter reference, multi-scenario examples, and voice cloning tips →** [Quick Start Guide](https://voxcpm.readthedocs.io/en/latest/quickstart.html) | [Usage Guide](https://voxcpm.readthedocs.io/en/latest/usage_guide.html) | [Cookbook](https://voxcpm.readthedocs.io/en/latest/cookbook.html)
+
+<details>
+<summary><b>❓ Frequently Asked Questions</b></summary>
+
+**Q: CUDA version mismatch — what should I do?**
+A: Ensure your PyTorch version matches your CUDA driver. Run `python -c "import torch; print(torch.version.cuda)"` to check. See the [PyTorch installation guide](https://pytorch.org/get-started/locally/) for compatible versions.
+
+**Q: Out of GPU memory — how to reduce VRAM usage?**
+A: Try a smaller model (VoxCPM-0.5B needs only ~5 GB), or use `torch_dtype=torch.float16` when loading. You can also reduce `max_length` or generate shorter utterances.
+
+**Q: What are the requirements for reference audio?**
+A: WAV format recommended, 16kHz sample rate, mono channel. Duration of 5–15 seconds works best. Avoid background noise for optimal cloning quality.
+
+**Q: Does it support Apple Silicon (MPS) or CPU-only?**
+A: CPU inference is supported but significantly slower. For Apple Silicon, community projects like [VoxCPMANE](https://github.com/0seba/VoxCPMANE) provide Apple Neural Engine support. See the [Ecosystem](#-ecosystem--community) section.
+
+**Q: Generation quality is not ideal — how to tune?**
+A: Adjust `cfg_value` (higher = more guided, try 1.5–3.0) and `inference_timesteps` (higher = better quality but slower, try 10–32). For cloning, ensure reference audio is clear and noise-free.
+
+</details>
 
 ---
 
@@ -276,7 +355,13 @@ VoxCPM2 is built on a **tokenizer-free, diffusion autoregressive** paradigm. The
 
 ## 📊 Performance
 
-VoxCPM2 achieves state-of-the-art or comparable results on public zero-shot and controllable TTS benchmarks. 
+VoxCPM2 achieves state-of-the-art or comparable results on public zero-shot and controllable TTS benchmarks.
+
+**Key Results at a Glance:**
+- **Seed-TTS-eval:** SIM 75.3% on test-EN, 79.5% on test-ZH — among the best open-source models
+- **MiniMax-MLS Multilingual:** Highest speaker similarity (SIM) in **21 out of 24** tested languages
+- **InstructTTSEval-EN (Voice Design):** APS 84.2 / DSD 83.2 — outperforms all comparable models
+- **CV3-eval:** Competitive WER/CER across 11 languages including Chinese, English, Japanese, Korean, and European languages
 
 ### Seed-TTS-eval
 
@@ -459,18 +544,32 @@ Full documentation: **[voxcpm.readthedocs.io](https://voxcpm.readthedocs.io/en/l
 
 ## 🌟 Ecosystem & Community
 
-| Project | Description |
-|---|---|
-| [**Nano-vLLM**](https://github.com/a710128/nanovllm-voxcpm) | High-throughput and Fast GPU serving |
-| [**VoxCPM.cpp**](https://github.com/bluryar/VoxCPM.cpp) | GGML/GGUF: CPU, CUDA, Vulkan inference |
-| [**VoxCPM-ONNX**](https://github.com/bluryar/VoxCPM-ONNX) | ONNX export for CPU inference |
-| [**VoxCPMANE**](https://github.com/0seba/VoxCPMANE) | Apple Neural Engine backend |
-| [**voxcpm_rs**](https://github.com/madushan1000/voxcpm_rs) | Rust re-implementation |
-| [**ComfyUI-VoxCPM**](https://github.com/wildminder/ComfyUI-VoxCPM) | ComfyUI node-based workflows |
-| [**ComfyUI-VoxCPMTTS**](https://github.com/1038lab/ComfyUI-VoxCPMTTS) | ComfyUI TTS extension |
-| [**TTS WebUI**](https://github.com/rsxdalv/tts_webui_extension.vox_cpm) | Browser-based TTS extension |
+| Project | Description | |
+|---|---|---|
+| [**Nano-vLLM**](https://github.com/a710128/nanovllm-voxcpm) | High-throughput and Fast GPU serving | ![Stars](https://img.shields.io/github/stars/a710128/nanovllm-voxcpm?style=social) |
+| [**VoxCPM.cpp**](https://github.com/bluryar/VoxCPM.cpp) | GGML/GGUF: CPU, CUDA, Vulkan inference | ![Stars](https://img.shields.io/github/stars/bluryar/VoxCPM.cpp?style=social) |
+| [**VoxCPM-ONNX**](https://github.com/bluryar/VoxCPM-ONNX) | ONNX export for CPU inference | ![Stars](https://img.shields.io/github/stars/bluryar/VoxCPM-ONNX?style=social) |
+| [**VoxCPMANE**](https://github.com/0seba/VoxCPMANE) | Apple Neural Engine backend | ![Stars](https://img.shields.io/github/stars/0seba/VoxCPMANE?style=social) |
+| [**voxcpm_rs**](https://github.com/madushan1000/voxcpm_rs) | Rust re-implementation | ![Stars](https://img.shields.io/github/stars/madushan1000/voxcpm_rs?style=social) |
+| [**ComfyUI-VoxCPM**](https://github.com/wildminder/ComfyUI-VoxCPM) | ComfyUI node-based workflows | ![Stars](https://img.shields.io/github/stars/wildminder/ComfyUI-VoxCPM?style=social) |
+| [**ComfyUI-VoxCPMTTS**](https://github.com/1038lab/ComfyUI-VoxCPMTTS) | ComfyUI TTS extension | ![Stars](https://img.shields.io/github/stars/1038lab/ComfyUI-VoxCPMTTS?style=social) |
+| [**TTS WebUI**](https://github.com/rsxdalv/tts_webui_extension.vox_cpm) | Browser-based TTS extension | ![Stars](https://img.shields.io/github/stars/rsxdalv/tts_webui_extension.vox_cpm?style=social) |
 
 > See the full [Ecosystem](https://voxcpm.readthedocs.io/en/latest/) in the docs. Community projects are not officially maintained by OpenBMB. Built something cool? [Open an issue or PR](https://github.com/OpenBMB/VoxCPM/issues) to add it!
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions from the community! Whether it's bug fixes, new features, documentation improvements, or audio samples — every contribution helps.
+
+1. **Fork** this repository
+2. Create your feature branch (`git checkout -b feature/my-feature`)
+3. **Commit** your changes (`git commit -m 'Add my feature'`)
+4. **Push** to the branch (`git push origin feature/my-feature`)
+5. Open a **Pull Request**
+
+For bug reports and feature requests, please use [GitHub Issues](https://github.com/OpenBMB/VoxCPM/issues).
 
 ---
 

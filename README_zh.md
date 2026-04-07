@@ -11,7 +11,13 @@
   <a href="https://huggingface.co/openbmb/VoxCPM2"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-VoxCPM2-yellow" alt="Hugging Face"></a>
   <a href="https://modelscope.cn/models/OpenBMB/VoxCPM2"><img src="https://img.shields.io/badge/ModelScope-VoxCPM2-purple" alt="ModelScope"></a>
   <a href="https://openbmb.github.io/voxcpm2-demopage/"><img src="https://img.shields.io/badge/DemoPage-Audio Samples-red"></a>
-  
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/license/OpenBMB/VoxCPM" alt="License">
+  <img src="https://img.shields.io/github/stars/OpenBMB/VoxCPM?style=social" alt="GitHub Stars">
+  <img src="https://img.shields.io/github/issues/OpenBMB/VoxCPM" alt="Issues">
+  <img src="https://img.shields.io/github/forks/OpenBMB/VoxCPM?style=social" alt="Forks">
 </p>
 
 <div align="center">
@@ -49,24 +55,58 @@ VoxCPM 是一个**无离散音频分词器**（Tokenizer-Free）的语音合成�
 - ⚡ **实时流式合成** — 在 NVIDIA RTX 4090 上 RTF 低至 ~0.3，通过 [Nano-VLLM](https://github.com/a710128/nanovllm-voxcpm) 加速后可达 ~0.13
 - 📜 **完全开源，商用就绪** — 权重和代码基于 [Apache-2.0](LICENSE) 协议发布，免费商用
 
+### VoxCPM2 与其他 TTS 系统对比
+
+| 特性 | **VoxCPM2** | CosyVoice2 | F5-TTS | Fish Audio S2 |
+|---|:---:|:---:|:---:|:---:|
+| 多语言 (30+) | ✅ | ❌ (2) | ❌ (1) | ✅ |
+| 音色设计（无需参考音频） | ✅ | ❌ | ❌ | ❌ |
+| 可控克隆（支持风格指令） | ✅ | ❌ | ❌ | ❌ |
+| 极致克隆（音频续写） | ✅ | ✅ | ✅ | ✅ |
+| 48kHz 原生输出 | ✅ | ❌ | ❌ | ✅ |
+| 实时流式生成 | ✅ | ✅ | ❌ | ✅ |
+| LoRA / SFT 微调 | ✅ | ❌ | ❌ | ❌ |
+| 完全开源 | ✅ | ✅ | ✅ | ❌ |
+
+<details>
 <summary><b>🌍 支持的语言（30种）</b></summary>
 <br>
 阿拉伯语、缅甸语、中文、丹麦语、荷兰语、英语、芬兰语、法语、德语、希腊语、希伯来语、印地语、印尼语、意大利语、日语、高棉语、韩语、老挝语、马来语、挪威语、波兰语、葡萄牙语、俄语、西班牙语、斯瓦希里语、瑞典语、菲律宾语、泰语、土耳其语、越南语
 
 中国方言：四川话、粤语、吴语、东北话、河南话、陕西话、山东话、天津话、闽南话
+</details>
 
 
 ### 最新动态
 
-* **[2026.04]** 🔥 发布 **VoxCPM2** — 20亿参数，30种语言，音色设计与可控声音克隆，48kHz 音频输出！[模型权重](https://huggingface.co/openbmb/VoxCPM2) | [使用文档](https://voxcpm.readthedocs.io/zh-cn/latest/) | [在线体验](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo)
+> 📌 **置顶** — **[2026.04]** 🔥 发布 **VoxCPM2** — 20亿参数，30种语言，音色设计与可控声音克隆，48kHz 音频输出！[模型权重](https://huggingface.co/openbmb/VoxCPM2) | [使用文档](https://voxcpm.readthedocs.io/zh-cn/latest/) | [在线体验](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo)
 * **[2025.12]** 🎉 开源 **VoxCPM1.5** [模型权重](https://huggingface.co/openbmb/VoxCPM1.5)，支持 SFT 和 LoRA 微调。(**🏆 GitHub Trending #1**)
 * **[2025.09]** 🔥 发布 VoxCPM [技术报告](https://arxiv.org/abs/2509.24650)。
 * **[2025.09]** 🎉 开源 **VoxCPM-0.5B** [模型权重](https://huggingface.co/openbmb/VoxCPM-0.5B) (**🏆 HuggingFace Trending #1**)
 
 ---
 
+## 🎬 效果演示
+
+> **在线体验：** [**Live Playground**](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) — 无需安装，浏览器直接使用。
+
+试听不同能力的音频示例：
+
+| 能力 | 说明 | 试听 |
+|---|---|---|
+| 🌍 多语言合成 | 30种语言，自然韵律 | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+| 🎨 音色设计 | 文字描述创建全新音色 | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+| 🎛️ 可控克隆 | 克隆音色 + 风格控制 | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+| 🎙️ 极致克隆 | 高保真声音还原 | [Demo Page](https://openbmb.github.io/voxcpm2-demopage/) |
+
+<!-- TODO: 添加 demo 视频或 Web UI 截图 -->
+<!-- <video src="assets/voxcpm2_demo.mp4" controls width="80%"></video> -->
+
+---
+
 ## 目录
 
+- [效果演示](#-效果演示)
 - [快速开始](#-快速开始)
   - [安装](#安装)
   - [Python API](#python-api)
@@ -78,6 +118,7 @@ VoxCPM 是一个**无离散音频分词器**（Tokenizer-Free）的语音合成�
 - [微调](#%EF%B8%8F-微调)
 - [文档](#-文档)
 - [生态与社区](#-生态与社区)
+- [贡献指南](#-贡献指南)
 - [风险与局限性](#%EF%B8%8F-风险与局限性)
 - [引用](#-引用)
 
@@ -93,6 +134,20 @@ pip install voxcpm
 
 > **环境要求：** Python ≥ 3.10，PyTorch ≥ 2.5.0，CUDA ≥ 12.0。详见 [快速开始文档](https://voxcpm.readthedocs.io/zh-cn/latest/quickstart.html)。
 
+**硬件需求：**
+
+| 模型 | 显存 | 推荐 GPU | 备注 |
+|---|---|---|---|
+| **VoxCPM2** | ~8 GB | RTX 3090 / A100 | 推荐生产使用 |
+| VoxCPM1.5 | ~6 GB | RTX 3060+ | 稳定版，中英文 |
+| VoxCPM-0.5B | ~5 GB | RTX 3060+ | 轻量级，适合入门 |
+
+**验证安装：**
+
+```sh
+python -c "from voxcpm import VoxCPM; print('VoxCPM 安装成功!')"
+```
+
 ### Python API
 
 #### 🗣️ 文本转语音
@@ -102,7 +157,7 @@ from voxcpm import VoxCPM
 import soundfile as sf
 
 model = VoxCPM.from_pretrained(
-  "openbmb/VoxCPM2"
+  "openbmb/VoxCPM2",
   load_denoiser=False,
 )
 
@@ -216,8 +271,13 @@ voxcpm --help
 ### Web Demo
 
 ```bash
+git clone https://github.com/OpenBMB/VoxCPM.git
+cd VoxCPM
+pip install -r requirements.txt
 python app.py   # 然后打开 http://localhost:7860
 ```
+
+> 首次启动时模型权重会自动下载，请确保网络连接稳定。
 
 ### 🚢 生产部署（Nano-vLLM）
 
@@ -240,6 +300,26 @@ server.stop()
 > **在 NVIDIA RTX 4090 上 RTF 低至 ~0.13**（标准 PyTorch 实现约 ~0.3），支持批量并发请求和 FastAPI HTTP 服务。详见 [Nano-vLLM-VoxCPM 仓库](https://github.com/a710128/nanovllm-voxcpm)。
 
 > **完整参数说明、多场景示例与声音克隆技巧 →** [快速开始指南](https://voxcpm.readthedocs.io/zh-cn/latest/quickstart.html) | [使用指南](https://voxcpm.readthedocs.io/zh-cn/latest/usage_guide.html) | [Cookbook](https://voxcpm.readthedocs.io/zh-cn/latest/cookbook.html)
+
+<details>
+<summary><b>❓ 常见问题</b></summary>
+
+**Q: CUDA 版本不匹配怎么办？**
+A: 确保 PyTorch 版本与 CUDA 驱动匹配。运行 `python -c "import torch; print(torch.version.cuda)"` 检查。参见 [PyTorch 安装指南](https://pytorch.org/get-started/locally/)。
+
+**Q: 显存不足，如何降低占用？**
+A: 可以使用更小的模型（VoxCPM-0.5B 仅需 ~5 GB），或在加载时使用 `torch_dtype=torch.float16`。也可以减少 `max_length` 或生成更短的语句。
+
+**Q: 参考音频有什么要求？**
+A: 推荐 WAV 格式，16kHz 采样率，单声道。时长 5-15 秒效果最佳。参考音频应尽量清晰、无背景噪音。
+
+**Q: 支持 Apple Silicon (MPS) 或纯 CPU 推理吗？**
+A: 支持 CPU 推理但速度较慢。Apple Silicon 用户可使用社区项目 [VoxCPMANE](https://github.com/0seba/VoxCPMANE)（Apple Neural Engine 后端）。详见[生态与社区](#-生态与社区)。
+
+**Q: 生成效果不理想怎么调？**
+A: 调整 `cfg_value`（越高引导越强，建议 1.5-3.0）和 `inference_timesteps`（越高质量越好但越慢，建议 10-32）。克隆场景下请确保参考音频清晰无噪。
+
+</details>
 
 ---
 
@@ -276,6 +356,12 @@ VoxCPM2 采用**连续音频表征、扩散自回归**范式，模型在 **Audio
 ## 📊 性能评测
 
 VoxCPM2 在公开的零样本和可控 TTS 基准测试中取得了 SOTA 或可比的结果。
+
+**核心结果一览：**
+- **Seed-TTS-eval：** test-EN SIM 75.3%，test-ZH SIM 79.5% — 开源模型最优之一
+- **MiniMax-MLS 多语言测试：** 在 24 种测试语言中 **21 种取得最高音色相似度 (SIM)**
+- **InstructTTSEval-EN（音色设计）：** APS 84.2 / DSD 83.2 — 超越所有同类模型
+- **CV3-eval：** 在中、英、日、韩及欧洲语言共 11 种语言上取得有竞争力的 WER/CER
 
 ### Seed-TTS-eval
 
@@ -452,18 +538,32 @@ python lora_ft_webui.py   # 然后打开 http://localhost:7860
 
 ## 🌟 生态与社区
 
-| 项目 | 说明 |
-|---|---|
-| [**Nano-vLLM**](https://github.com/a710128/nanovllm-voxcpm) | 高吞吐快速 GPU 推理引擎 |
-| [**VoxCPM.cpp**](https://github.com/bluryar/VoxCPM.cpp) | GGML/GGUF：CPU、CUDA、Vulkan 推理 |
-| [**VoxCPM-ONNX**](https://github.com/bluryar/VoxCPM-ONNX) | ONNX 导出，支持 CPU 推理 |
-| [**VoxCPMANE**](https://github.com/0seba/VoxCPMANE) | Apple Neural Engine 后端 |
-| [**voxcpm_rs**](https://github.com/madushan1000/voxcpm_rs) | Rust 重新实现 |
-| [**ComfyUI-VoxCPM**](https://github.com/wildminder/ComfyUI-VoxCPM) | ComfyUI 节点工作流 |
-| [**ComfyUI-VoxCPMTTS**](https://github.com/1038lab/ComfyUI-VoxCPMTTS) | ComfyUI TTS 扩展 |
-| [**TTS WebUI**](https://github.com/rsxdalv/tts_webui_extension.vox_cpm) | 浏览器端 TTS 扩展 |
+| 项目 | 说明 | |
+|---|---|---|
+| [**Nano-vLLM**](https://github.com/a710128/nanovllm-voxcpm) | 高吞吐快速 GPU 推理引擎 | ![Stars](https://img.shields.io/github/stars/a710128/nanovllm-voxcpm?style=social) |
+| [**VoxCPM.cpp**](https://github.com/bluryar/VoxCPM.cpp) | GGML/GGUF：CPU、CUDA、Vulkan 推理 | ![Stars](https://img.shields.io/github/stars/bluryar/VoxCPM.cpp?style=social) |
+| [**VoxCPM-ONNX**](https://github.com/bluryar/VoxCPM-ONNX) | ONNX 导出，支持 CPU 推理 | ![Stars](https://img.shields.io/github/stars/bluryar/VoxCPM-ONNX?style=social) |
+| [**VoxCPMANE**](https://github.com/0seba/VoxCPMANE) | Apple Neural Engine 后端 | ![Stars](https://img.shields.io/github/stars/0seba/VoxCPMANE?style=social) |
+| [**voxcpm_rs**](https://github.com/madushan1000/voxcpm_rs) | Rust 重新实现 | ![Stars](https://img.shields.io/github/stars/madushan1000/voxcpm_rs?style=social) |
+| [**ComfyUI-VoxCPM**](https://github.com/wildminder/ComfyUI-VoxCPM) | ComfyUI 节点工作流 | ![Stars](https://img.shields.io/github/stars/wildminder/ComfyUI-VoxCPM?style=social) |
+| [**ComfyUI-VoxCPMTTS**](https://github.com/1038lab/ComfyUI-VoxCPMTTS) | ComfyUI TTS 扩展 | ![Stars](https://img.shields.io/github/stars/1038lab/ComfyUI-VoxCPMTTS?style=social) |
+| [**TTS WebUI**](https://github.com/rsxdalv/tts_webui_extension.vox_cpm) | 浏览器端 TTS 扩展 | ![Stars](https://img.shields.io/github/stars/rsxdalv/tts_webui_extension.vox_cpm?style=social) |
 
 > 完整生态见[文档](https://voxcpm.readthedocs.io/zh-cn/latest/)。社区项目非 OpenBMB 官方维护。做了什么有趣的东西？[提 Issue 或 PR](https://github.com/OpenBMB/VoxCPM/issues) 把它加进来！
+
+---
+
+## 🤝 贡献指南
+
+欢迎社区贡献！无论是 Bug 修复、新功能、文档完善还是音频样例 — 每一份贡献都有价值。
+
+1. **Fork** 本仓库
+2. 创建特性分支（`git checkout -b feature/my-feature`）
+3. **提交**更改（`git commit -m 'Add my feature'`）
+4. **推送**到分支（`git push origin feature/my-feature`）
+5. 发起 **Pull Request**
+
+Bug 反馈和功能建议请使用 [GitHub Issues](https://github.com/OpenBMB/VoxCPM/issues)。
 
 ---
 
