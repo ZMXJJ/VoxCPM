@@ -68,13 +68,11 @@ VoxCPM is a **tokenizer-free** Text-to-Speech system that directly generates con
 | LoRA / SFT Fine-tuning | ✅ | ❌ | ❌ | ❌ |
 | Fully Open-Source | ✅ | ✅ | ✅ | ❌ |
 
-<details>
-<summary><b>🌍 Supported Languages (30)</b></summary>
-<br>
+**🌍 Supported Languages (30)**
+
 Arabic, Burmese, Chinese, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese
 
-Chinese Dialect: 四川话, 粤语, 吴语, 东北话, 河南话, 陕西话, 山东话, 天津话, 闽南话
-</details>
+**Chinese Dialects:** 四川话, 粤语, 吴语, 东北话, 河南话, 陕西话, 山东话, 天津话, 闽南话
 
 
 ### News
@@ -217,8 +215,7 @@ wav = model.generate(
 sf.write("hifi_clone.wav", wav, model.tts_model.sample_rate)
 ```
 
-<details>
-<summary><b>🔄 Streaming API</b></summary>
+#### 🔄 Streaming API
 
 ```python
 import numpy as np
@@ -231,7 +228,6 @@ for chunk in model.generate_streaming(
 wav = np.concatenate(chunks)
 sf.write("streaming.wav", wav, model.tts_model.sample_rate)
 ```
-</details>
 
 ### CLI Usage
 

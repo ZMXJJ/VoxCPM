@@ -68,13 +68,11 @@ VoxCPM 是一个**无离散音频分词器**（Tokenizer-Free）的语音合成�
 | LoRA / SFT 微调 | ✅ | ❌ | ❌ | ❌ |
 | 完全开源 | ✅ | ✅ | ✅ | ❌ |
 
-<details>
-<summary><b>🌍 支持的语言（30种）</b></summary>
-<br>
+**🌍 支持的语言（30种）**
+
 阿拉伯语、缅甸语、中文、丹麦语、荷兰语、英语、芬兰语、法语、德语、希腊语、希伯来语、印地语、印尼语、意大利语、日语、高棉语、韩语、老挝语、马来语、挪威语、波兰语、葡萄牙语、俄语、西班牙语、斯瓦希里语、瑞典语、菲律宾语、泰语、土耳其语、越南语
 
-中国方言：四川话、粤语、吴语、东北话、河南话、陕西话、山东话、天津话、闽南话
-</details>
+**中国方言：** 四川话、粤语、吴语、东北话、河南话、陕西话、山东话、天津话、闽南话
 
 
 ### 最新动态
@@ -217,8 +215,7 @@ wav = model.generate(
 sf.write("hifi_clone.wav", wav, model.tts_model.sample_rate)
 ```
 
-<details>
-<summary><b>🔄 流式 API</b></summary>
+#### 🔄 流式 API
 
 ```python
 import numpy as np
@@ -231,7 +228,6 @@ for chunk in model.generate_streaming(
 wav = np.concatenate(chunks)
 sf.write("streaming.wav", wav, model.tts_model.sample_rate)
 ```
-</details>
 
 ### 命令行使用
 
