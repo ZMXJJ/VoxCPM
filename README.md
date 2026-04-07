@@ -107,9 +107,9 @@ Listen to audio samples across different capabilities:
 - [Demo](#-demo)
 - [Quick Start](#-quick-start)
   - [Installation](#installation)
+  - [Web Demo](#web-demo)
   - [Python API](#python-api)
   - [CLI Usage](#cli-usage)
-  - [Web Demo](#web-demo)
   - [Production Deployment](#-production-deployment-nano-vllm)
 - [Models & Versions](#-models--versions)
 - [Performance](#-performance)
@@ -134,17 +134,32 @@ pip install voxcpm
 
 **Hardware Requirements:**
 
-| Model | VRAM | Recommended GPU | Notes |
+| Model | Parameters | VRAM | Recommended GPU |
 |---|---|---|---|
-| **VoxCPM2** | ~8 GB | RTX 3090 / A100 | Recommended for production |
-| VoxCPM1.5 | ~6 GB | RTX 3060+ | Stable, Chinese & English |
-| VoxCPM-0.5B | ~5 GB | RTX 3060+ | Lightweight, good starting point |
+| **VoxCPM2** | 2B | ~8 GB | RTX 4070 / RTX 3080 |
+| VoxCPM1.5 | 0.6B | ~6 GB | RTX 4060 / RTX 3060 |
+| VoxCPM-0.5B | 0.5B | ~5 GB | RTX 4060 / RTX 3060 |
 
 **Verify installation:**
 
 ```sh
 python -c "from voxcpm import VoxCPM; print('VoxCPM installed successfully!')"
 ```
+
+### Web Demo
+
+The fastest way to try VoxCPM locally — no code needed:
+
+```bash
+git clone https://github.com/OpenBMB/VoxCPM.git
+cd VoxCPM
+pip install -r requirements.txt
+python app.py   # then open http://localhost:7860
+```
+
+> The model weights will be downloaded automatically on first launch. Ensure you have a stable network connection.
+
+Or try it online without any setup: [**Live Playground**](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo)
 
 ### Python API
 
@@ -263,17 +278,6 @@ voxcpm batch --input examples/input.txt --output-dir outs
 # Help
 voxcpm --help
 ```
-
-### Web Demo
-
-```bash
-git clone https://github.com/OpenBMB/VoxCPM.git
-cd VoxCPM
-pip install -r requirements.txt
-python app.py   # then open http://localhost:7860
-```
-
-> The model weights will be downloaded automatically on first launch. Ensure you have a stable network connection.
 
 ### 🚢 Production Deployment (Nano-vLLM)
 

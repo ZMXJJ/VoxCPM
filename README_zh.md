@@ -107,9 +107,9 @@ VoxCPM 是一个**无离散音频分词器**（Tokenizer-Free）的语音合成�
 - [效果演示](#-效果演示)
 - [快速开始](#-快速开始)
   - [安装](#安装)
+  - [Web Demo](#web-demo)
   - [Python API](#python-api)
   - [命令行使用](#命令行使用)
-  - [Web Demo](#web-demo)
   - [生产部署](#-生产部署nano-vllm)
 - [模型与版本](#-模型与版本)
 - [性能评测](#-性能评测)
@@ -134,17 +134,32 @@ pip install voxcpm
 
 **硬件需求：**
 
-| 模型 | 显存 | 推荐 GPU | 备注 |
+| 模型 | 参数量 | 显存 | 推荐 GPU |
 |---|---|---|---|
-| **VoxCPM2** | ~8 GB | RTX 3090 / A100 | 推荐生产使用 |
-| VoxCPM1.5 | ~6 GB | RTX 3060+ | 稳定版，中英文 |
-| VoxCPM-0.5B | ~5 GB | RTX 3060+ | 轻量级，适合入门 |
+| **VoxCPM2** | 2B | ~8 GB | RTX 4070 / RTX 3080 |
+| VoxCPM1.5 | 0.6B | ~6 GB | RTX 4060 / RTX 3060 |
+| VoxCPM-0.5B | 0.5B | ~5 GB | RTX 4060 / RTX 3060 |
 
 **验证安装：**
 
 ```sh
 python -c "from voxcpm import VoxCPM; print('VoxCPM 安装成功!')"
 ```
+
+### Web Demo
+
+本地体验 VoxCPM 最快的方式——无需写代码：
+
+```bash
+git clone https://github.com/OpenBMB/VoxCPM.git
+cd VoxCPM
+pip install -r requirements.txt
+python app.py   # 然后打开 http://localhost:7860
+```
+
+> 首次启动时模型权重会自动下载，请确保网络连接稳定。
+
+或者直接在线体验，无需任何安装：[**Live Playground**](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo)
 
 ### Python API
 
@@ -263,17 +278,6 @@ voxcpm batch --input examples/input.txt --output-dir outs
 # 帮助
 voxcpm --help
 ```
-
-### Web Demo
-
-```bash
-git clone https://github.com/OpenBMB/VoxCPM.git
-cd VoxCPM
-pip install -r requirements.txt
-python app.py   # 然后打开 http://localhost:7860
-```
-
-> 首次启动时模型权重会自动下载，请确保网络连接稳定。
 
 ### 🚢 生产部署（Nano-vLLM）
 
