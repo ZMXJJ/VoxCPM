@@ -102,6 +102,19 @@ Listen to audio samples across different capabilities:
 
 ---
 
+### 🤖 Quick Deploy with AI Coding Agent
+
+You can use Cursor, Claude Code, or any AI coding agent to deploy VoxCPM automatically. Just paste this prompt:
+
+```
+Read the docs and deploy VoxCPM2 for me
+https://raw.githubusercontent.com/OpenBMB/VoxCPM/refs/heads/main/README.md
+```
+
+The agent will read this README, install dependencies, download the model from [HuggingFace](https://huggingface.co/openbmb/VoxCPM2), and set up a working TTS pipeline — all hands-free.
+
+---
+
 ## Contents
 
 - [Demo](#-demo)
@@ -114,15 +127,19 @@ Listen to audio samples across different capabilities:
 - [Models & Versions](#-models--versions)
 - [Performance](#-performance)
 - [Fine-tuning](#%EF%B8%8F-fine-tuning)
-- [Documentation](#-documentation)
 - [Ecosystem & Community](#-ecosystem--community)
 - [Contributing](#-contributing)
+- [Roadmap](#%EF%B8%8F-roadmap)
 - [Risks and Limitations](#%EF%B8%8F-risks-and-limitations)
 - [Citation](#-citation)
 
 ---
 
 ## 🚀 Quick Start
+
+<div align="center">
+  <img src="assets/guide.gif" alt="Quick Start Demo" width="80%">
+</div>
 
 ### Installation
 
@@ -528,20 +545,6 @@ python lora_ft_webui.py   # then open http://localhost:7860
 
 ---
 
-## 📚 Documentation
-
-Full documentation: **[voxcpm.readthedocs.io](https://voxcpm.readthedocs.io/en/latest/)**
-
-| Topic | Link |
-|---|---|
-| Quick Start & Installation | [Quick Start](https://voxcpm.readthedocs.io/en/latest/quickstart.html) |
-| Usage Guide & Cookbook | [User Guide](https://voxcpm.readthedocs.io/en/latest/usage_guide.html) |
-| VoxCPM Series | [Models](https://voxcpm.readthedocs.io/en/latest/models/version_history.html) |
-| Fine-tuning (SFT & LoRA) | [Fine-tuning Guide](https://voxcpm.readthedocs.io/en/latest/finetuning/finetune.html) |
-| FAQ & Troubleshooting | [FAQ](https://voxcpm.readthedocs.io/en/latest/faq.html) |
-
----
-
 ## 🌟 Ecosystem & Community
 
 | Project | Description | |
@@ -570,6 +573,20 @@ We welcome contributions from the community! Whether it's bug fixes, new feature
 5. Open a **Pull Request**
 
 For bug reports and feature requests, please use [GitHub Issues](https://github.com/OpenBMB/VoxCPM/issues).
+
+---
+
+## 🗺️ Roadmap
+
+We are actively developing VoxCPM. Here's what's coming:
+
+- [ ] **VoxCPM2.5** — improved controllability, wider language and dialect coverage
+- [ ] **Emotion-Aware TTS** — fine-grained emotion control beyond style descriptions
+- [ ] **Longer Context Window** — support for audiobook-length synthesis with consistent voice
+- [ ] **Lightweight Models** — sub-1B models optimized for edge devices and mobile
+- [ ] **Docker One-Click Deployment** — official Docker image for quick production setup
+
+> Have a feature request? [Open an issue](https://github.com/OpenBMB/VoxCPM/issues) — we prioritize based on community demand.
 
 ---
 

@@ -102,6 +102,19 @@ VoxCPM 是一个**无离散音频分词器**（Tokenizer-Free）的语音合成�
 
 ---
 
+### 🤖 AI 编程助手一键部署
+
+你可以使用 Cursor、Claude Code 或任何 AI 编程助手自动部署 VoxCPM，只需粘贴以下提示词：
+
+```
+阅读文档并帮我部署 VoxCPM2
+https://raw.githubusercontent.com/OpenBMB/VoxCPM/refs/heads/main/README.md
+```
+
+AI 助手会阅读本 README，自动安装依赖、从 [HuggingFace](https://huggingface.co/openbmb/VoxCPM2) 下载模型并搭建完整的语音合成环境——全程无需手动操作。
+
+---
+
 ## 目录
 
 - [效果演示](#-效果演示)
@@ -114,9 +127,9 @@ VoxCPM 是一个**无离散音频分词器**（Tokenizer-Free）的语音合成�
 - [模型与版本](#-模型与版本)
 - [性能评测](#-性能评测)
 - [微调](#%EF%B8%8F-微调)
-- [文档](#-文档)
 - [生态与社区](#-生态与社区)
 - [贡献指南](#-贡献指南)
+- [路线图](#%EF%B8%8F-路线图)
 - [风险与局限性](#%EF%B8%8F-风险与局限性)
 - [引用](#-引用)
 
@@ -522,20 +535,6 @@ python lora_ft_webui.py   # 然后打开 http://localhost:7860
 
 ---
 
-## 📚 文档
-
-完整文档：**[voxcpm.readthedocs.io](https://voxcpm.readthedocs.io/zh-cn/latest/)**
-
-| 主题 | 链接 |
-|---|---|
-| 快速开始与安装 | [快速开始](https://voxcpm.readthedocs.io/zh-cn/latest/quickstart.html) |
-| 使用指南与 Cookbook | [使用指南](https://voxcpm.readthedocs.io/zh-cn/latest/usage_guide.html) |
-| VoxCPM 系列模型 | [模型列表](https://voxcpm.readthedocs.io/zh-cn/latest/models/version_history.html) |
-| 微调（SFT & LoRA） | [微调指南](https://voxcpm.readthedocs.io/zh-cn/latest/finetuning/finetune.html) |
-| 常见问题 | [FAQ](https://voxcpm.readthedocs.io/zh-cn/latest/faq.html) |
-
----
-
 ## 🌟 生态与社区
 
 | 项目 | 说明 | |
@@ -564,6 +563,20 @@ python lora_ft_webui.py   # 然后打开 http://localhost:7860
 5. 发起 **Pull Request**
 
 Bug 反馈和功能建议请使用 [GitHub Issues](https://github.com/OpenBMB/VoxCPM/issues)。
+
+---
+
+## 🗺️ 路线图
+
+我们正在积极开发 VoxCPM，以下是即将到来的方向：
+
+- [ ] **VoxCPM2.5** — 更强的可控性，更广的语言和方言覆盖
+- [ ] **情感感知合成** — 超越风格描述的细粒度情感控制
+- [ ] **长上下文窗口** — 支持有声书级别的长文本合成，保持音色一致
+- [ ] **轻量模型** — 面向边缘设备和移动端的 sub-1B 优化模型
+- [ ] **Docker 一键部署** — 官方 Docker 镜像，快速生产部署
+
+> 有功能需求？[提 Issue](https://github.com/OpenBMB/VoxCPM/issues) 告诉我们——我们根据社区需求确定优先级。
 
 ---
 

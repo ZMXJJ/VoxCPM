@@ -81,6 +81,18 @@
   - TTS 类项目：音频试听表格（按能力分类）
   - 视觉类项目：输入/输出对比图
 
+### Agent-Friendly Quick Deploy（AI 编程助手一键部署）
+
+> 随着 AI Coding Agent（Cursor、Claude Code 等）的普及，README 不仅是给人看的，也是给 Agent 看的。
+> 放在 Demo 之后、TOC 之前，作为「懒人版快速安装」的最前入口。
+
+- [ ] **一行 prompt 部署**
+  - 提供一段可粘贴到 Coding Agent 的 prompt，附上 README raw URL
+  - Agent 阅读 README 后自动完成安装、模型下载、环境搭建
+  - 示例：`Read the docs and deploy XXX for me\nhttps://raw.githubusercontent.com/.../README.md`
+- [ ] **引导从 HuggingFace / ModelScope 下载**
+  - README 中的模型链接对 Agent 可解析，带动模型下载量
+
 ### 目录（TOC）
 
 - [ ] **完整目录索引**
@@ -127,7 +139,12 @@
   - 加 `--help` 提示
 
 - [ ] **生产部署方案**（如有）
-  - 高性能推理引擎、Docker、API Server 等
+  - 高性能推理引擎（如 vLLM、TGI 等）
+  - API Server（FastAPI / gRPC 等）
+- [ ] **Docker 部署教程**（如有）
+  - 提供官方 Dockerfile 或 Docker Compose
+  - 一行 `docker run` 命令即可启动服务
+  - 说明 GPU 透传（`--gpus all`）、端口映射、模型挂载路径
 
 - [ ] **FAQ / 常见问题**
   - 3-5 个最高频的问题（安装失败、显存不足、效果调优等）
@@ -165,10 +182,16 @@
   - 完整的训练命令
   - 链接到详细微调文档
 
-### Documentation / 文档
+### Documentation / 文档（分布式，不单独设章节）
 
-- [ ] **文档站链接**
-  - 主题索引表（Quick Start / Usage / Models / Fine-tuning / FAQ）
+> 不建议单独设立 `## Documentation` 章节。文档链接应分布在各相关章节中，让用户在上下文中直接跳转，而非集中到一处。
+
+- [ ] **首屏 Badge 区放文档站入口**
+  - ReadTheDocs / GitBook 等文档站链接作为 Badge
+- [ ] **每个章节末尾附上下文链接**
+  - Quick Start 末尾链接到完整文档
+  - Fine-tuning 末尾链接到微调指南
+  - 格式：`> **Full guide →** [链接](url)`
 
 ### Ecosystem / 生态
 
@@ -183,6 +206,18 @@
   - Fork → Branch → Commit → PR 基本步骤
   - Issues 链接
   - 或链接到独立的 `CONTRIBUTING.md`
+
+### Roadmap / 路线图（可选但推荐）
+
+> 给开发者一个信号：项目在持续迭代，不会烂尾。
+
+- [ ] **未来方向清单**
+  - 3-5 项待开发功能，用 `- [ ]` checkbox 格式
+  - 可包含技术挑战预告、下个版本特性、社区呼声最高的需求
+- [ ] **引导社区参与**
+  - 附 Issue 链接，鼓励提 feature request
+  - 表明「根据社区需求确定优先级」的态度
+- [ ] **放在 Contributing 之后、Risks 之前**
 
 ### 其他必备章节
 
