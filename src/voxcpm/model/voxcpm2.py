@@ -24,8 +24,8 @@ from typing import Tuple, Union, Generator, List, Optional
 
 import torch
 import torch.nn as nn
+import torchaudio
 import warnings
-import librosa
 import numpy as np
 from einops import rearrange
 from pydantic import BaseModel
@@ -78,15 +78,8 @@ def _trim_audio_silence_vad(
         return audio
     threshold = ref * (10.0 ** (-top_db / 20.0))
 
-    try:
-        _, (start, end) = librosa.effects.trim(
-            y, top_db=top_db, ref=np.max, frame_length=frame_length, hop_length=hop_length
-        )
-    except Exception:
-        start, end = 0, n
-
-    # 用逐帧 RMS 找「最后一段有持续能量的位置」，截掉末尾长伪静音（低能量底噪等）
     n_frames = max(0, (n - frame_length) // hop_length + 1)
+    first_voice_frame = -1
     last_voice_frame = -1
     for j in range(n_frames):
         idx = j * hop_length
@@ -94,10 +87,18 @@ def _trim_audio_silence_vad(
             break
         rms = np.sqrt(np.mean(y[idx : idx + frame_length] ** 2))
         if rms >= threshold:
+            if first_voice_frame < 0:
+                first_voice_frame = j
             last_voice_frame = j
+
+    if first_voice_frame >= 0:
+        start = first_voice_frame * hop_length
+        end = min(n, (last_voice_frame + 1) * hop_length + (frame_length - hop_length))
+    else:
+        start, end = 0, n
+
     if last_voice_frame >= 0:
-        end_by_vad = min(n, (last_voice_frame + 1) * hop_length + (frame_length - hop_length))
-        end = min(end, end_by_vad)
+        end = min(end, (last_voice_frame + 1) * hop_length + (frame_length - hop_length))
 
     max_silence_samples = int(max_silence_ms * sample_rate / 1000.0)
     new_start = max(0, start - max_silence_samples)
@@ -412,8 +413,11 @@ class VoxCPM2Model(nn.Module):
         Returns:
             audio_feat: (T, P, D) tensor of latent patches.
         """
-        audio, _ = librosa.load(wav_path, sr=self._encode_sample_rate, mono=True)
-        audio = torch.from_numpy(audio).unsqueeze(0)
+        audio, sr = torchaudio.load(wav_path)
+        if audio.size(0) > 1:
+            audio = audio.mean(dim=0, keepdim=True)
+        if sr != self._encode_sample_rate:
+            audio = torchaudio.functional.resample(audio, sr, self._encode_sample_rate)
         audio = _trim_audio_silence_vad(audio, self._encode_sample_rate, max_silence_ms=200.0)
         patch_len = self.patch_size * self.chunk_size
         if audio.size(1) % patch_len != 0:
